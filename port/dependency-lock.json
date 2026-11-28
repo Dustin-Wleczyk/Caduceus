@@ -1,0 +1,62 @@
+[
+  {
+    "scope": "pinned-base",
+    "coordinate": "at.petrak.hexcasting:hexcasting:1.0.0-dev.551b2deca384",
+    "path": "at/petrak/hexcasting/hexcasting/1.0.0-dev.551b2deca384/hexcasting-1.0.0-dev.551b2deca384.jar",
+    "sha256": "551b2deca384a831e313b2edeb4b32c225855ae9ed24adde4951932311bdc91f"
+  },
+  {
+    "scope": "pinned-base",
+    "coordinate": "at.petrak.hexcasting:hexcasting:1.0.0-dev.551b2deca384",
+    "path": "at/petrak/hexcasting/hexcasting/1.0.0-dev.551b2deca384/hexcasting-1.0.0-dev.551b2deca384.pom",
+    "sha256": "0c715be5e90ca42a64c26230c53e548bbabe56832ed2cfca5aea934956088dba"
+  },
+  {
+    "coordinate": "org.clojure:clojure:1.12.1",
+    "path": "org/clojure/clojure/1.12.1/clojure-1.12.1.jar",
+    "sha256": "87eeea9e355d86c045738af494d683e09e914cb0467ae40d46a66b87a36c72d4",
+    "scope": "caduceus-runtime"
+  },
+  {
+    "coordinate": "org.clojure:clojure:1.12.1",
+    "path": "org/clojure/clojure/1.12.1/clojure-1.12.1.pom",
+    "sha256": "254be9c8ab8ccc302b47d7c56a3fca11497e59c305bf15fa6054c3dff4eb919d",
+    "scope": "caduceus-runtime"
+  },
+  {
+    "coordinate": "org.clojure:core.specs.alpha:0.4.74",
+    "path": "org/clojure/core.specs.alpha/0.4.74/core.specs.alpha-0.4.74.jar",
+    "sha256": "eb73ac08cf49ba840c88ba67beef11336ca554333d9408808d78946e0feb9ddb",
+    "scope": "caduceus-runtime"
+  },
+  {
+    "coordinate": "org.clojure:core.specs.alpha:0.4.74",
+    "path": "org/clojure/core.specs.alpha/0.4.74/core.specs.alpha-0.4.74.pom",
+    "sha256": "33410eb8aa73d52d957b3dc6e0a65f3998ac0623cbd813d90c33e6e689c42429",
+    "scope": "caduceus-runtime"
+  },
+  {
+    "coordinate": "org.clojure:spec.alpha:0.5.238",
+    "path": "org/clojure/spec.alpha/0.5.238/spec.alpha-0.5.238.jar",
+    "sha256": "94cd99b6ea639641f37af4860a643b6ed399ee5a8be5d717cff0b663c8d75077",
+    "scope": "caduceus-runtime"
+  },
+  {
+    "coordinate": "org.clojure:spec.alpha:0.5.238",
+    "path": "org/clojure/spec.alpha/0.5.238/spec.alpha-0.5.238.pom",
+    "sha256": "3cba7e0dcc085c4ce92dddffea226124ffac178be79bd0379b5b2e30a969cbea",
+    "scope": "caduceus-runtime"
+  },
+  {
+    "coordinate": "io.github.classgraph:classgraph:4.8.179",
+    "path": "io/github/classgraph/classgraph/4.8.179/classgraph-4.8.179.jar",
+    "sha256": "16558357f234052370109127a45d69a9bd6d8646925594792634486dc48b159d",
+    "scope": "caduceus-runtime"
+  },
+  {
+    "coordinate": "io.github.classgraph:classgraph:4.8.179",
+    "path": "io/github/classgraph/classgraph/4.8.179/classgraph-4.8.179.pom",
+    "sha256": "096a796274d63da78c093b9e79deb7945269dc22bc17e66a29885ace4430689b",
+    "scope": "caduceus-runtime"
+  }
+]

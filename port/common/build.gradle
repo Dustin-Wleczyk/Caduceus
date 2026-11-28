@@ -1,0 +1,32 @@
+plugins { id 'hex.vanilla-common' }
+apply from: rootProject.file('gradle/caduceus-runtime.gradle')
+
+configurations { clojureCompiler }
+dependencies {
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.3.0'
+    caduceusLibraries.each { library -> clojureCompiler library }
+}
+
+def clojureOutput = layout.buildDirectory.dir('classes/clojure/main')
+def clojureSources = layout.projectDirectory.dir('src/main/clojure')
+def compileClojureAot = tasks.register('compileClojureAot', JavaExec) {
+    dependsOn tasks.named('compileJava')
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+    mainClass = 'clojure.lang.Compile'
+    classpath = configurations.clojureCompiler + sourceSets.main.compileClasspath +
+        files(tasks.named('compileJava').flatMap { it.destinationDirectory }, clojureSources)
+    args 'gay.object.caduceus.casting.actions.delimcc', 'gay.object.caduceus.casting.actions.go-to',
+        'gay.object.caduceus.casting.actions.marks', 'gay.object.caduceus.casting.arithmetic'
+    systemProperty 'clojure.compile.path', clojureOutput.get().asFile.path
+    inputs.dir(clojureSources)
+    outputs.dir(clojureOutput)
+    doFirst {
+        def output = clojureOutput.get().asFile
+        // A deleted namespace must never leave a generated class behind.
+        if (output.exists() && !output.deleteDir()) throw new GradleException("Cannot clear ${output}")
+        output.mkdirs()
+    }
+}
+
+sourceSets.main.output.dir(clojureOutput, builtBy: compileClojureAot)
+tasks.named('classes') { dependsOn compileClojureAot }

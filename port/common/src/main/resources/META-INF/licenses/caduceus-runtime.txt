@@ -1,0 +1,6 @@
+Caduceus preserves the original JVM runtime versions.
+org.clojure:clojure:1.12.1 · Eclipse Public License 1.0
+org.clojure:core.specs.alpha:0.4.74 · Eclipse Public License 1.0
+org.clojure:spec.alpha:0.5.238 · Eclipse Public License 1.0
+io.github.classgraph:classgraph:4.8.179 · MIT
+The original binary archives are distributed intact as nested libraries.

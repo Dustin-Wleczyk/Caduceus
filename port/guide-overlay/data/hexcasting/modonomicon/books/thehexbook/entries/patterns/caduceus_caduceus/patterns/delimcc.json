@@ -1,0 +1,83 @@
+{
+  "category": "hexcasting:patterns",
+  "condition": {
+    "advancement": "hexcasting:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "minecraft:respawn_anchor"
+  },
+  "id": "hexcasting:patterns/caduceus_caduceus/patterns/delimcc",
+  "name": "caduceus.book.patterns.delimcc",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "caduceus:eval/prompt",
+      "input": "guide.caduceus.caduceus.patterns.delimcc.0.input",
+      "op_id": "caduceus:eval/prompt",
+      "output": "guide.caduceus.caduceus.patterns.delimcc.0.output",
+      "text": "guide.caduceus.caduceus.patterns.delimcc.0.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "caduceus:eval/prompt_at",
+      "input": "guide.caduceus.caduceus.patterns.delimcc.1.input",
+      "op_id": "caduceus:eval/prompt_at",
+      "output": "guide.caduceus.caduceus.patterns.delimcc.1.output",
+      "text": "guide.caduceus.caduceus.patterns.delimcc.1.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "caduceus:eval/control",
+      "input": "guide.caduceus.caduceus.patterns.delimcc.2.input",
+      "op_id": "caduceus:eval/control",
+      "output": "guide.caduceus.caduceus.patterns.delimcc.2.output",
+      "text": "guide.caduceus.caduceus.patterns.delimcc.2.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_3",
+      "text": "guide.caduceus.caduceus.patterns.delimcc.3.text",
+      "title": "",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "caduceus:eval/control_at",
+      "input": "guide.caduceus.caduceus.patterns.delimcc.4.input",
+      "op_id": "caduceus:eval/control_at",
+      "output": "guide.caduceus.caduceus.patterns.delimcc.4.output",
+      "text": "guide.caduceus.caduceus.patterns.delimcc.4.text",
+      "type": "hexcasting:pattern"
+    }
+  ],
+  "sort_number": 13,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}

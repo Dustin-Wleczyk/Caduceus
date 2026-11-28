@@ -1,0 +1,42 @@
+{
+  "category": "hexcasting:casting",
+  "condition": {
+    "advancement": "hexcasting:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "texture": "minecraft:textures/mob_effect/wither.png"
+  },
+  "id": "hexcasting:casting/caduceus_caduceus/casting/mishaps",
+  "name": "caduceus.book.casting.mishaps",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_0",
+      "text": "guide.caduceus.caduceus.casting.mishaps.0.text",
+      "title": "",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_1",
+      "text": "guide.caduceus.caduceus.casting.mishaps.1.text",
+      "title": "guide.caduceus.caduceus.casting.mishaps.1.title",
+      "type": "modonomicon:text"
+    }
+  ],
+  "sort_number": 0,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}

@@ -1,0 +1,157 @@
+{
+  "category": "hexcasting:patterns",
+  "condition": {
+    "advancement": "hexcasting:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "minecraft:purpur_slab"
+  },
+  "id": "hexcasting:patterns/caduceus_caduceus/patterns/jump_manipulation",
+  "name": "caduceus.book.patterns.jump_manipulation",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_0",
+      "text": "guide.caduceus.caduceus.patterns.jump_manipulation.0.text",
+      "title": "",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexcasting:add",
+      "input": "guide.caduceus.caduceus.patterns.jump_manipulation.1.input",
+      "op_id": "hexcasting:add",
+      "output": "guide.caduceus.caduceus.patterns.jump_manipulation.1.output",
+      "text": "guide.caduceus.caduceus.patterns.jump_manipulation.1.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexcasting:abs",
+      "input": "guide.caduceus.caduceus.patterns.jump_manipulation.2.input",
+      "op_id": "hexcasting:abs",
+      "output": "guide.caduceus.caduceus.patterns.jump_manipulation.2.output",
+      "text": "guide.caduceus.caduceus.patterns.jump_manipulation.2.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexcasting:splat",
+      "input": "guide.caduceus.caduceus.patterns.jump_manipulation.3.input",
+      "op_id": "hexcasting:splat",
+      "output": "guide.caduceus.caduceus.patterns.jump_manipulation.3.output",
+      "text": "guide.caduceus.caduceus.patterns.jump_manipulation.3.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexcasting:construct",
+      "input": "guide.caduceus.caduceus.patterns.jump_manipulation.4.input",
+      "op_id": "hexcasting:construct",
+      "output": "guide.caduceus.caduceus.patterns.jump_manipulation.4.output",
+      "text": "guide.caduceus.caduceus.patterns.jump_manipulation.4.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexcasting:deconstruct",
+      "input": "guide.caduceus.caduceus.patterns.jump_manipulation.5.input",
+      "op_id": "hexcasting:deconstruct",
+      "output": "guide.caduceus.caduceus.patterns.jump_manipulation.5.output",
+      "text": "guide.caduceus.caduceus.patterns.jump_manipulation.5.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "jump_tags",
+      "text": "guide.caduceus.caduceus.patterns.jump_manipulation.6.text",
+      "title": "guide.caduceus.caduceus.patterns.jump_manipulation.6.title",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "caduceus:read/mark/local",
+      "input": "",
+      "op_id": "caduceus:read/mark/local",
+      "output": "guide.caduceus.caduceus.patterns.jump_manipulation.7.output",
+      "text": "guide.caduceus.caduceus.patterns.jump_manipulation.7.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "caduceus:read/mark/iota",
+      "input": "guide.caduceus.caduceus.patterns.jump_manipulation.8.input",
+      "op_id": "caduceus:read/mark/iota",
+      "output": "guide.caduceus.caduceus.patterns.jump_manipulation.8.output",
+      "text": "guide.caduceus.caduceus.patterns.jump_manipulation.8.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "caduceus:write/mark/local",
+      "input": "guide.caduceus.caduceus.patterns.jump_manipulation.9.input",
+      "op_id": "caduceus:write/mark/local",
+      "output": "",
+      "text": "guide.caduceus.caduceus.patterns.jump_manipulation.9.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_10",
+      "text": "guide.caduceus.caduceus.patterns.jump_manipulation.10.text",
+      "title": "",
+      "type": "modonomicon:text"
+    }
+  ],
+  "sort_number": 13,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}

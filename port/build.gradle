@@ -1,0 +1,40 @@
+plugins { id 'hex.acceptance' }
+version = '0.3.0+26.3.1'
+
+apply from: rootProject.file('gradle/caduceus-runtime.gradle')
+evaluationDependsOn('common')
+def commonSources = project('common').sourceSets.main
+
+sourceSets.main {
+    java.setSrcDirs(['neoforge/src/main/java'])
+    resources.setSrcDirs(['common/src/main/resources', 'neoforge/src/main/resources'])
+}
+dependencies {
+    compileOnly project('common')
+    caduceusLibraries.each { library ->
+        compileOnlyApi library
+        jarJar(library) {
+            version { strictly "[${library.split(':').last()}]" }
+        }
+    }
+}
+
+neoForge.mods.named('caduceus') { sourceSet commonSources }
+
+tasks.register('compileClojureAot') {
+    dependsOn project('common').tasks.named('compileClojureAot')
+}
+
+tasks.named('jar', Jar) {
+    from commonSources.output
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+
+tasks.named('runAcceptanceServer') {
+    classpathProvider.setFrom(configurations.runtimeClasspath)
+}
+
+apply from: rootProject.file('gradle/guide-overlay.gradle')
+
+// Ship the corresponding project and asset notices with this addon.
+tasks.named('jar', Jar) { from('ASSET-CREDITS.md') }

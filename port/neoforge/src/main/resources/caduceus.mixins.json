@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "gay.object.caduceus.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["MarkFrameSuccessor"],
+  "injectors": {"defaultRequire": 1}
+}

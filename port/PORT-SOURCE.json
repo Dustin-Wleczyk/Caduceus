@@ -1,0 +1,19 @@
+{
+  "upstream": "https://github.com/object-Object/Caduceus.git",
+  "pinned_revision": "8675e9b72ca99a0b5efe4169b1250334f0fc0455",
+  "original_notice_files": {
+    "LICENSE": "b98e4a443fd1d942ab0475156926b6fcb098a5f0e4e30fcf17ed7a392ea05572"
+  },
+  "target": {
+    "minecraft": "26.3",
+    "neoforge": "26.3.0.98",
+    "java": 25
+  },
+  "reference_rc3_jar": "caduceus-0.3.0+26.3.1.dev.sha256-462c8cd03ee4.jar",
+  "reference_rc3_sha256": "462c8cd03ee47c507cdeb9f6de137ae87f48101e485c7bf6f3b022c17dd6aba0",
+  "upstream_author_attribution": "object-Object (2025)",
+  "locked_input_manifest": "dependency-lock.json",
+  "additional_packaged_notices": [
+    "ASSET-CREDITS.md"
+  ]
+}

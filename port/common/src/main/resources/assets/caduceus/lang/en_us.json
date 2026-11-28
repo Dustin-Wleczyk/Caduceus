@@ -1,0 +1,16 @@
+{
+  "hexcasting.action.caduceus:eval/prompt": "Thetis' Gambit",
+  "hexcasting.action.caduceus:eval/prompt_at": "Thetis' Gambit II",
+  "hexcasting.action.caduceus:eval/control": "Arke's Gambit",
+  "hexcasting.action.caduceus:eval/control_at": "Arke's Gambit II",
+  "hexcasting.mishap.no_prompt": "Did not first use Thetis' Gambit",
+  "hexcasting.mishap.invalid_value.class.continuation_mark": "a valid jump tag",
+  "caduceus.tooltip.continuation.delimited": "Delimited continuation",
+  "hexcasting.action.caduceus:eval/setup_goto": "Elbrus' Gambit",
+  "hexcasting.action.caduceus:eval/goto": "Prometheus' Gambit",
+  "hexcasting.mishap.no_goto": "Did not first use Elbrus' Gambit",
+  "hexcasting.action.caduceus:read/mark/local": "Ewer's Reflection",
+  "hexcasting.action.caduceus:read/mark/iota": "Ewer's Purification",
+  "hexcasting.action.caduceus:write/mark/local": "Ewer's Gambit",
+  "hexcasting.mishap.invalid_value.class.continuation": "a jump"
+}

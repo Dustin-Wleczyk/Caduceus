@@ -1,0 +1,21 @@
+// These binaries are preserved under their original coordinates and notices.
+ext.caduceusLibraries = [
+    'org.clojure:clojure:1.12.1',
+    'org.clojure:core.specs.alpha:0.4.74',
+    'org.clojure:spec.alpha:0.5.238',
+]
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'verifiedCaduceusRuntime'
+                url = rootProject.file(providers.gradleProperty('hexLocalMaven').getOrElse('.local-maven'))
+                metadataSources { artifact() }
+            }
+        }
+        filter {
+            includeGroup 'org.clojure'
+        }
+    }
+}

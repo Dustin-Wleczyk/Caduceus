@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="caduceus_acceptance"
+version="1"
+displayName="Caduceus Acceptance"
+[[dependencies.caduceus_acceptance]]
+modId="caduceus"
+type="required"
+versionRange="[0.3.0+26.3.1]"
+ordering="AFTER"
+side="SERVER"
