@@ -1,74 +1,53 @@
-; goto is a reserved Java identifier
 (ns gay.object.caduceus.casting.actions.go-to
-  (:require [gay.object.caduceus.casting.eval.vm.frames :as frames]
-            [gay.object.caduceus.utils.casting :as casting]
-            [gay.object.caduceus.utils.continuation :as continuation]
-            [gay.object.caduceus.casting.mishaps.no-goto :as no-goto])
-  (:import (at.petrak.hexcasting.api.casting OperatorUtils SpellList$LList)
+  (:import (at.petrak.hexcasting.api.casting OperatorUtils)
            (at.petrak.hexcasting.api.casting.castables Action)
            (at.petrak.hexcasting.api.casting.eval OperationResult)
-           (at.petrak.hexcasting.api.casting.eval.vm FrameEvaluate)
+           (at.petrak.hexcasting.api.casting.eval.vm FrameEvaluate SpellContinuation$NotDone)
            (at.petrak.hexcasting.api.casting.mishaps MishapNotEnoughArgs)
-           (at.petrak.hexcasting.common.lib.hex HexEvalSounds)
-           (gay.object.caduceus.casting.eval.vm.frames GotoFrame)))
+           (gay.object.caduceus CastingSupport GotoFrame MishapNoGoto)))
 
 (deftype OpSetupGoto []
   Action
   (operate [_this _env image cont]
-    (let [stack (-> image .getStack vec)]
-      (if (empty? stack)
+    (let [stack (.getStack image)
+          size (.size stack)]
+      (when (zero? size)
         (throw (MishapNotEnoughArgs/new 1 0)))
-      (let [stack-size (count stack)
-            code (OperatorUtils/getList stack (dec stack-size) stack-size)]
+      (let [code (OperatorUtils/getList stack (dec size) size)]
         (OperationResult/new
-          (casting/copy-image
-            (.withUsedOp image)
-            :stack (pop stack))
+          (CastingSupport/withStack (.withUsedOp image) (.init stack))
           []
-          (continuation/push-all
-            cont
-            [(frames/->GotoFrame code)
-             (FrameEvaluate/new code true)])
-          HexEvalSounds/HERMES)))))
+          (-> cont
+              (.pushFrame (GotoFrame/new code))
+              (.pushFrame (FrameEvaluate/new code true)))
+          (CastingSupport/hermesSound))))))
 
 (defn get-goto [cont]
-  (if (continuation/done? cont)
-    (throw (no-goto/->MishapNoGoto)))
-  (if (instance? GotoFrame (.getFrame cont))
-    cont
-    (recur (.getNext cont))))
-
-(defn goto [index code]
-  (if (neg? index)
-    (take-last (- index) code)
-    (drop index code)))
+  (loop [current cont]
+    (if (instance? SpellContinuation$NotDone current)
+      (if (instance? GotoFrame (.getFrame ^SpellContinuation$NotDone current))
+        current
+        (recur (.getNext ^SpellContinuation$NotDone current)))
+      (throw (MishapNoGoto/new)))))
 
 (deftype OpGoto []
   Action
   (operate [_this _env image cont]
-    (let [stack (-> image .getStack vec)]
-      (if (empty? stack)
+    (let [stack (.getStack image)
+          size (.size stack)]
+      (when (zero? size)
         (throw (MishapNotEnoughArgs/new 1 0)))
-      (let [stack-size (count stack)
-            new-cont (get-goto cont)
-            code (-> new-cont .getFrame .code vec)
-            code-size (count code)
-            index (OperatorUtils/getIntBetween
-                    stack
-                    (dec stack-size)
-                    (- code-size)
-                    code-size
-                    stack-size)]
+      (let [^SpellContinuation$NotDone boundary (get-goto cont)
+            code (.code ^GotoFrame (.getFrame boundary))
+            code-size (.size code)
+            index (OperatorUtils/getIntBetween stack (dec size) (- code-size) code-size size)
+            new-cont (if (= index code-size)
+                       (.getNext boundary)
+                       (.pushFrame boundary (FrameEvaluate/new
+                         (.drop code (if (neg? index) (+ code-size index) index))
+                         true)))]
         (OperationResult/new
-          (casting/copy-image
-            (.withUsedOp image)
-            :stack (pop stack))
+          (CastingSupport/withStack (.withUsedOp image) (.init stack))
           []
-          (if (= index code-size)
-            (.getNext new-cont)
-            (as-> code v
-                  (goto index v)
-                  (SpellList$LList/new 0 v)
-                  (FrameEvaluate/new v true)
-                  (.pushFrame new-cont v)))
-          HexEvalSounds/NORMAL_EXECUTE)))))
+          new-cont
+          (CastingSupport/normalSound))))))

@@ -1,59 +1,50 @@
 (ns gay.object.caduceus.casting.arithmetic
-  (:require [gay.object.caduceus.utils.continuation :as continuation])
   (:import (at.petrak.hexcasting.api.casting.arithmetic Arithmetic)
            (at.petrak.hexcasting.api.casting.arithmetic.operator OperatorBasic)
            (at.petrak.hexcasting.api.casting.arithmetic.predicates IotaMultiPredicate IotaPredicate)
-           (at.petrak.hexcasting.api.casting.eval.vm SpellContinuation)
+           (at.petrak.hexcasting.api.casting.eval.vm SpellContinuation SpellContinuation$Done SpellContinuation$NotDone)
            (at.petrak.hexcasting.api.casting.iota ContinuationIota DoubleIota)
-           (at.petrak.hexcasting.common.lib.hex HexIotaTypes)))
+           (gay.object.caduceus CastingSupport)))
 
-(defn- all-of-type [iota-type]
-  (IotaMultiPredicate/all (IotaPredicate/ofType iota-type)))
+(defn- bottom-first [continuation]
+  (loop [current continuation frames '()]
+    (if (instance? SpellContinuation$NotDone current)
+      (recur (.getNext ^SpellContinuation$NotDone current)
+             (conj frames (.getFrame ^SpellContinuation$NotDone current)))
+      frames)))
 
-(defn- make-op [n op]
-  (proxy
-    [OperatorBasic]
-    [n (all-of-type HexIotaTypes/CONTINUATION)]
+(defn- add [left right]
+  (reduce #(.pushFrame ^SpellContinuation %1 %2) right (bottom-first left)))
+
+(defn- make-op [arity op]
+  (proxy [OperatorBasic]
+    [arity (IotaMultiPredicate/all (IotaPredicate/ofType (CastingSupport/continuationType)))]
     (apply [iotas _env]
-      (as-> iotas v
-            (mapv #(.getContinuation %) v)
-            (apply op v)
-            (cond
-              (sequential? v) v
-              (instance? SpellContinuation v) [(ContinuationIota/new v)]
-              :else [v])))))
-
-(defn- make1 [op] (make-op 1 op))
-
-(defn- make2 [op] (make-op 2 op))
+      (apply op (map #(.getContinuation ^ContinuationIota %) iotas)))))
 
 (deftype ContinuationArithmetic []
   Arithmetic
   (arithName [_this] "continuation_ops")
-  (opTypes [_this] [Arithmetic/ABS
-                    Arithmetic/ADD
-                    Arithmetic/CONS
-                    Arithmetic/UNCONS])
+  (opTypes [_this] [Arithmetic/ABS Arithmetic/ADD Arithmetic/CONS Arithmetic/UNCONS])
   (getOperator [_this pattern]
     (condp = pattern
-      Arithmetic/ABS (make1
-                       (fn [cont]
-                         (-> cont
-                             (continuation/frames)
-                             (count)
-                             (double)
-                             (DoubleIota/new))))
-      Arithmetic/ADD (make2 continuation/add)
-      Arithmetic/CONS (make2
-                        (fn [i j]
-                          (if (continuation/not-done? j)
-                            (.pushFrame i (.getFrame j))
-                            i)))
-      Arithmetic/UNCONS (make1
-                          (fn [cont]
-                            (mapv
-                              ContinuationIota/new
-                              (if (continuation/not-done? cont)
-                                [(.getNext cont)
-                                 (continuation/make (.getFrame cont))]
-                                [cont cont])))))))
+      Arithmetic/ABS
+      (make-op 1 #(vector (DoubleIota/new (double (count (bottom-first %))))))
+
+      Arithmetic/ADD
+      (make-op 2 #(vector (ContinuationIota/new (add %1 %2))))
+
+      Arithmetic/CONS
+      (make-op 2 (fn [left right]
+                   [(ContinuationIota/new
+                      (if (instance? SpellContinuation$NotDone right)
+                        (.pushFrame ^SpellContinuation left (.getFrame ^SpellContinuation$NotDone right))
+                        left))]))
+
+      Arithmetic/UNCONS
+      (make-op 1 (fn [cont]
+                   (if (instance? SpellContinuation$NotDone cont)
+                     [(ContinuationIota/new (.getNext ^SpellContinuation$NotDone cont))
+                      (ContinuationIota/new (.pushFrame SpellContinuation$Done/INSTANCE
+                                                        (.getFrame ^SpellContinuation$NotDone cont)))]
+                     [(ContinuationIota/new cont) (ContinuationIota/new cont)]))))))
